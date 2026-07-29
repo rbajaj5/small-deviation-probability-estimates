@@ -32,8 +32,13 @@ b_{n,\delta}
 \end{cases}
 ```
 
-The second branch is sharp for every \(n\).  This note records the exact
-low-dimensional refinement of the first branch.
+The second branch is sharp for every \(n\). Nie--Wei
+([arXiv:2607.24528](https://arxiv.org/abs/2607.24528)) and Stander
+([doi:10.5281/zenodo.21622951](https://doi.org/10.5281/zenodo.21622951))
+concurrently obtained the same first branch from the same recent
+Vlassis--Thomas input. See
+[the concurrent-work comparison](../CONCURRENT_WORK.md). This note records
+the exact low-dimensional refinement of that branch.
 
 ## 2. Sharp low-dimensional theorem
 
@@ -214,10 +219,12 @@ available in this generality.
 
 ## 4. A modern bivariate proof
 
-The case \(n=2\) also follows directly from the admissible two-input merger of
+Nie--Wei explicitly record that the case \(n=2\) follows directly from the
+admissible two-input merger of
 Ming--Ramdas--Shen--Wang--Waudby-Smith
 ([arXiv:2607.18661](https://arxiv.org/abs/2607.18661)).  This gives a short
-proof that does not invoke Samuels' case analysis.
+proof that does not invoke Samuels' case analysis. It is included here
+self-contained for comparison, with no priority claim.
 
 Let \(F=K_2^{\mathrm{ad}}\).  For independent nonnegative \(E_1,E_2\) with
 means at most one, \(F\) is a valid merger:
@@ -325,11 +332,13 @@ constant is exact.
 ## 5. What is and is not claimed
 
 - The sharp \(n\leq4\) result is a corollary of classical work of Samuels plus
-  the stronger finite-dimensional inequality inside Paulin's published
-  proof.  It is not claimed as a new theorem.
-- The bivariate argument is a compact synthesis of a 2026 admissible-merger
-  theorem with the small-deviation problem.  No literature-priority claim is
-  made for this proof route.
+  the stronger finite-dimensional inequality inside Paulin's proof. It is not
+  claimed as a new theorem.
+- The bivariate argument is explicitly recorded by Nie--Wei from the 2026
+  admissible merger. It is reproduced for comparison, with no
+  literature-priority claim.
+- Unlike the concurrent Dirichlet-calibration proofs, the Samuels--Paulin
+  proof of the \(n\leq4\) theorem does not use the Vlassis--Thomas result.
 - No improvement is claimed for the general \(n\geq5\), \(0<\delta<1\)
   problem.
 - A separate 2025 preprint claims the full arbitrary-\(\delta\) conjecture,
@@ -356,3 +365,9 @@ constant is exact.
    “Gaffke's confidence interval for the mean of bounded data is inadmissible
    but asymptotically efficient,”
    [arXiv:2607.18661](https://arxiv.org/abs/2607.18661), 2026.
+7. Zipei Nie and Jiaye Wei, “On Feige's conjecture,”
+   [arXiv:2607.24528](https://arxiv.org/abs/2607.24528), 2026.
+8. Mark Stander, “A Conditional Proof of Feige's Conjecture with a Sharp
+   Finite-Dimensional Bound,”
+   [doi:10.5281/zenodo.21622951](https://doi.org/10.5281/zenodo.21622951),
+   2026.
