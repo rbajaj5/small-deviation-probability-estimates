@@ -30,6 +30,19 @@ def paper_bound(n: int, delta: Fraction) -> Fraction:
     return samuels_candidate(n, delta)
 
 
+def shared_small_slack_bound(n: int, delta: Fraction) -> Fraction:
+    """The 0 < delta <= 1 formula in the three July 2026 manuscripts."""
+    assert 0 < delta <= 1
+    return delta * Fraction(n, 1) ** n / (Fraction(n, 1) + delta) ** n
+
+
+def stander_every_slack_bound(n: int, delta: Fraction) -> Fraction:
+    """The piecewise every-slack corollary in the Stander manuscript."""
+    if delta <= 1:
+        return shared_small_slack_bound(n, delta)
+    return Fraction(n, n + 1) ** n
+
+
 def all_positive_grid(max_denominator: int, max_value: int) -> list[Fraction]:
     values = {
         Fraction(numerator, denominator)
@@ -86,6 +99,28 @@ def check_large_slack_agreement() -> int:
     return checks
 
 
+def check_concurrent_work_comparisons() -> int:
+    """Audit the exact overlap and scope differences of the July 2026 work."""
+    checks = 0
+    deltas = all_positive_grid(max_denominator=40, max_value=8)
+    for n in range(1, 13):
+        for delta in deltas:
+            fu_han_et_al = paper_bound(n, delta)
+            stander = stander_every_slack_bound(n, delta)
+            if delta <= 1:
+                nie_wei = shared_small_slack_bound(n, delta)
+                assert fu_han_et_al == nie_wei == stander, (n, delta)
+            else:
+                assert fu_han_et_al > stander, (
+                    n,
+                    delta,
+                    fu_han_et_al,
+                    stander,
+                )
+            checks += 1
+    return checks
+
+
 def check_sharpness_families() -> int:
     """Audit the exact means and event probabilities of both extremizers."""
     checks = 0
@@ -113,7 +148,7 @@ def check_sharpness_families() -> int:
 
 
 def check_bivariate_formula() -> int:
-    """Check the specialized n=2 formula and its two complementary levels."""
+    """Check the exact n=2 formula recorded by Nie--Wei."""
     checks = 0
     for delta in all_positive_grid(max_denominator=50, max_value=6):
         t = 2 + delta
@@ -134,20 +169,23 @@ def main() -> None:
     endpoint_checks = check_samuels_endpoint_reduction()
     improvement_checks = check_strict_small_slack_improvement()
     agreement_checks = check_large_slack_agreement()
+    concurrent_checks = check_concurrent_work_comparisons()
     sharpness_checks = check_sharpness_families()
     bivariate_checks = check_bivariate_formula()
     total = (
         endpoint_checks
         + improvement_checks
         + agreement_checks
+        + concurrent_checks
         + sharpness_checks
         + bivariate_checks
     )
     print(f"Samuels endpoint-grid checks: {endpoint_checks}")
     print(f"strict small-slack comparisons: {improvement_checks}")
     print(f"large-slack agreement checks: {agreement_checks}")
+    print(f"concurrent-work comparisons: {concurrent_checks}")
     print(f"sharpness-family checks: {sharpness_checks}")
-    print(f"bivariate merger-formula checks: {bivariate_checks}")
+    print(f"Nie--Wei bivariate-formula checks: {bivariate_checks}")
     print(f"all {total} exact checks passed")
 
 
